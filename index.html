@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Jertik Experience</title>
+    <style>
+        :root {
+            --sudanese-red: #8B0000;
+            --gold: #D4AF37;
+            --silk-cream: #FFFDD0;
+            --deep-wood: #3E1E1E;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: var(--deep-wood);
+            color: var(--silk-cream);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* Jertik Silk Pattern Overlay */
+        .pattern-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--gold) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        header {
+            padding: 50px 20px;
+            background: linear-gradient(var(--sudanese-red), var(--deep-wood));
+            border-bottom: 5px solid var(--gold);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .interactive-section {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid var(--gold);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        /* The Bakhoor Burner */
+        #incense-pot {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        #incense-pot:hover {
+            transform: scale(1.1);
+        }
+
+        .smoke {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: rise 3s infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-150px) scale(3); opacity: 0; }
+        }
+
+        button {
+            background-color: var(--gold);
+            color: var(--deep-wood);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50px;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #f1c40f;
+        }
+
+        /* Particle effect for "Garmush" */
+        .garmush {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .info-card {
+            font-style: italic;
+            line-height: 1.6;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pattern-overlay"></div>
+
+    <header>
+        <h1>الجرتق • Jertik</h1>
+        <p>A Sacred Sudanese Tradition of Love and Protection</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="interactive-section">
+            <h2>The Mabkhara (Incense Burner)</h2>
+            <p>Click the pot to release the scent of Sandalwood and Bakhoor.</p>
+            <div id="smoke-container"></div>
+            <div id="incense-pot">🏺</div>
+        </div>
+
+        <div class="interactive-section">
+            <h2>Shower of Blessings</h2>
+            <p>In the Jertik, the elders sprinkle milk and perfume. Click below to celebrate!</p>
+            <button onclick="showerGarmush()">Sprinkle Gold & Red</button>
+        </div>
+
+        <div class="info-card">
+            <p>"The Jertik is the heart of the Sudanese wedding, where the couple sits on the red silk 'Angareb' bed, adorned in gold and red beads, surrounded by the family's prayers for a fruitful life."</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Bakhoor Smoke Logic
+        const pot = document.getElementById('incense-pot');
+        const smokeContainer = document.getElementById('smoke-container');
+
+        pot.addEventListener('click', () => {
+            for(let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const smoke = document.createElement('div');
+                    smoke.className = 'smoke';
+                    smoke.innerHTML = '💨';
+                    smoke.style.left = (pot.offsetLeft + 40 + (Math.random() * 20 - 10)) + 'px';
+                    smoke.style.top = pot.offsetTop + 'px';
+                    smokeContainer.appendChild(smoke);
+                    
+                    setTimeout(() => smoke.remove(), 3000);
+                }, i * 200);
+            }
+        });
+
+        // Garmush (Confetti) Logic
+        function showerGarmush() {
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'garmush';
+                
+                // Randomize colors between gold and deep red
+                const colors = ['#D4AF37', '#8B0000', '#FFD700', '#FFFDD0'];
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = '-10px';
+                
+                document.body.appendChild(particle);
+
+                const animation = particle.animate([
+                    { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 1000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                });
+
+                animation.onfinish = () => particle.remove();
+            }
+        }
+    </script>
+</body>
+</html>
